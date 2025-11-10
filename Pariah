@@ -92,7 +92,7 @@ Else, it evaluates according to rule-preservation with uncertainty.
 |--------|---|---|---|---|
 | **T** | T | F | E | B |
 | **F** | T | T | T | T |
-| **E** | T | B | E | B |
+| **E** | T | B | B | B |
 | **B** | T | B | B | B |
 
 ---
