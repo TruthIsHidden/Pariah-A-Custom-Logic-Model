@@ -1,0 +1,150 @@
+# Pariah Logic: A Four-Valued Paraconsistent & Paracomplete Logical Framework
+**Author:iamaproficentinfodumper, on discord
+**Version:1.0  
+**Date: 10/11/25  
+
+Pariah Logic is basically a 4-valued, first-order logic system I made to actually deal with REAL situations — stuff with uncertainty, contradictions, half-truths, mixed info, all that messy real-world shit classical logic can’t touch.
+It adds two extra truth values: E (idk/unknown) and B (both true AND false at the same time), and also introduces a new beast of an operator, MetaMerge (⟇), which just merges all info without losing anything.
+Pariah is both paraconsistent (contradictions don’t break it) and paracomplete (it doesn’t force unknown things into true/false), and can accurately represent the scenario with whatever the provided information is.
+This doc explains the whole system — syntax, semantics, ops, quantifiers, examples, everything.
+Pariah is usable in AI, robots, multi-agent reasoning, natural language stuff, conflicting data systems, and possibly quantum physics.
+
+Syntax: (Same as that of formal logic, so i made chatgpt write this)
+---
+
+# 3. Syntax
+
+## 3.1 Propositional Syntax
+If `p` and `q` are formulas, then the following are formulas:
+- `¬p`
+- `p ∧ q`
+- `p ∨ q`
+- `p → q`
+- `p ⟇ q`
+- `(p)`
+
+## 3.2 First-Order Syntax
+Terms:
+- Variables: `x, y, z`
+- Constants: `a, b, c`
+- Functions: `f(t1,...,tn)`
+
+Predicates:
+- `P(t1,...,tn)`
+
+Quantifiers:
+- `∀x φ`
+- `∃x φ`
+
+---
+(made chatgpt write my logic out, i verified it, it is what i meant, dw)
+# 4. Operator Semantics
+
+This section defines the evaluation rules for each operator using Pariah’s 4-valued semantics.
+
+---
+
+## 4.1 Negation (¬)
+
+| p | ¬p |
+|---|----|
+| T | F |
+| F | T |
+| E | E |
+| B | B |
+
+Negation flips T↔F and preserves uncertainty and contradiction.
+
+---
+
+## 4.2 Conjunction (∧)
+
+Conjunction requires both sides to support truth. Falsity dominates; unknown interacts with truth; B propagates.
+
+| ∧ | T | F | E | B |
+|---|---|---|---|---|
+| **T** | T | F | B | B |
+| **F** | F | F | F | F |
+| **E** | B | F | E | B |
+| **B** | B | F | B | B |
+
+---
+
+## 4.3 Disjunction (∨)
+
+Disjunction is true if any side contains a true component.
+
+| ∨ | T | F | E | B |
+|---|---|---|---|---|
+| **T** | T | T | T | T |
+| **F** | T | F | E | T |
+| **E** | T | E | E | T |
+| **B** | T | T | T | T |
+
+---
+
+## 4.4 Implication (→)
+
+Implication is false **only** when the antecedent is T and the consequent is F.  
+Else, it evaluates according to rule-preservation with uncertainty.
+
+| p → q | T | F | E | B |
+|--------|---|---|---|---|
+| **T** | T | F | E | B |
+| **F** | T | T | T | T |
+| **E** | T | B | E | B |
+| **B** | T | B | B | B |
+
+---
+
+## 4.5 MetaMerge (⟇)
+
+MetaMerge is **truth-set union**, designed for information fusion:
+- preserves contradictions,
+- preserves unknowns,
+- accumulates truth-information,
+- B is the absorbing superposition state.
+
+| ⟇ | T | F | E | B |
+|----|---|---|---|---|
+| **T** | T | B | T | B |
+| **F** | B | F | F | B |
+| **E** | T | F | E | B |
+| **B** | B | B | B | B |
+
+Properties:
+- Idempotent: `p ⟇ p = p`  
+- Commutative: `p ⟇ q = q ⟇ p`  
+- Associative  
+- B is absorbing: `B ⟇ x = B`
+
+---
+(This allows the model to accurately represent the scenario without assumptions, binary inputs, and PROVIDE accurate descriptions.)
+
+Pariah Logic is basically made for REAL messy situations, not textbook baby examples. Stuff like:
+
+multi-agent AI all yelling different answers
+
+sensor data disagreeing
+
+robots dealing with weird inputs
+
+natural language being vague af
+
+legal cases with conflicting witnesses
+
+human reasoning (aka chaos)
+
+broken or incomplete datasets
+
+“we don’t know yet” type knowledge
+
+even quantum-style superposition vibes
+
+The whole power of Pariah is that it handles conflict, uncertainty, and both-at-once states without exploding or lying. It honestly ends up way more expressive than classical logic and even most of the fancy non-classical ones.
+
+8. Conclusion
+
+Pariah Logic is a straight-up powerful framework for reasoning in situations where truth isn’t clean — it might be unknown, contradictory, mixed, or weirdly superposed.
+With 4 truth values, 5 custom operators, and full first-order logic support, Pariah mixes paraconsistency, paracompleteness, and info-fusion into one system that actually works for real-life complexity.
+This thing can genuinely be used as a base for research in AI, human reasoning, distributed systems, epistemology, and advanced computational logic.
