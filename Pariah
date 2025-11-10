@@ -65,7 +65,7 @@ Conjunction requires both sides to support truth. Falsity dominates; unknown int
 |---|---|---|---|---|
 | **T** | T | F | B | B |
 | **F** | F | F | F | F |
-| **E** | B | F | E | B |
+| **E** | B | F | B | B |
 | **B** | B | F | B | B |
 
 ---
@@ -77,8 +77,8 @@ Disjunction is true if any side contains a true component.
 | ∨ | T | F | E | B |
 |---|---|---|---|---|
 | **T** | T | T | T | T |
-| **F** | T | F | E | T |
-| **E** | T | E | E | T |
+| **F** | T | F | B | T |
+| **E** | T | B | B | T |
 | **B** | T | T | T | T |
 
 ---
